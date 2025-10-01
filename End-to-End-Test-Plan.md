@@ -1,4 +1,4 @@
-Test Plan for EDAMAME Endpoint Security Platform
+# Test Plan for EDAMAME Endpoint Security Platform
 
 Overview: This test plan validates the EDAMAME platform end‑to‑end across:
 - Workstation Protection — EDAMAME Security app (macOS, Windows).
@@ -22,59 +22,62 @@ Coverage includes functional, performance, security, and usability validation. I
 - Numbering: Sections and tests follow hierarchical numbering (e.g., 1.1.1) for readability.
 - Expected Outcome blocks state pass/fail criteria succinctly.
 
-## Test Case Summary
+## <a id="summary"></a> Test Case Summary
 
-| ID | Title | Area | Platforms | Criticality | Status | Link |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1.1.1 | Installation and Onboarding (macOS) | Workstation | macOS | 3 | Pending | — |
-| 1.1.2 | Installation and Onboarding (Windows) | Workstation | Windows | 3 | Pending | — |
-| 1.1.3 | Security Benchmark Audit and Scoring | Workstation | macOS, Windows | 4 | Pending | — |
-| 1.1.4 | One‑Click Remediation | Workstation | macOS, Windows | 5 | Pending | — |
-| 1.1.5 | Network Scanning and Discovery | Workstation | macOS, Windows | 4 | Pending | — |
-| 1.1.6 | Process‑Level Traffic Monitoring | Workstation | macOS, Windows | 4 | Pending | — |
-| 1.1.7 | Digital Identity Breach Check | Workstation | macOS, Windows | 3 | Pending | — |
-| 1.1.8 | Compliance Report Generation | Workstation | macOS, Windows | 4 | Pending | — |
-| 2.1.1 | CLI Setup in GitLab CI Pipeline | CI/CD | GitLab runners | 4 | Pending | — |
-| 2.1.1a | GitLab Posture Action Integration | CI/CD | GitLab runners | 4 | Pending | https://gitlab.com/edamametechnologies/edamame_posture_action |
-| 2.1.1b | GitLab – Hub‑Connected Policy Enforcement | CI/CD | GitLab runners | 5 | Pending | — |
-| 2.1.1c | GitLab – Local Posture Gate | CI/CD | GitLab runners | 5 | Pending | — |
-| 2.1.2 | Cross‑Platform Runner Compatibility | CI/CD | Linux/Windows/macOS | 3 | Pending | — |
-| 2.1.3 | Runner Hardening Policy Enforcement | CI/CD | GitLab runners | 5 | Pending | — |
-| 2.1.4 | Egress Network Whitelist | CI/CD | GitLab runners | 5 | Pending | — |
-| 2.2.1 | Build Time Overhead | CI/CD | GitLab/GitHub | 3 | Pending | — |
-| 2.2.2 | Resource Usage on CI Runner | CI/CD | GitLab/GitHub | 3 | Pending | — |
-| 2.3.1 | Detect Insecure Runner Configs | CI/CD | GitLab/GitHub | 4 | Pending | — |
-| 2.3.2 | Supply Chain Attack Simulation | CI/CD | GitLab/GitHub | 5 | Pending | — |
-| 2.3.3 | No Secrets Leak via EDAMAME | CI/CD | GitLab/GitHub | 5 | Pending | — |
-| 2.4.1 | Ease of Integration and Docs | CI/CD | GitLab/GitHub | 3 | Pending | — |
-| 2.4.2 | Developer Acceptance and Flow | CI/CD | GitLab/GitHub | 3 | Pending | — |
-| 2.4.3 | Compatibility with CI Tools | CI/CD | GitLab/GitHub | 3 | Pending | — |
-| 2.5.1 | GitHub – Hub‑Connected Policy Enforcement | CI/CD | GitHub Actions | 5 | Pending | https://github.com/edamametechnologies/edamame_posture_action |
-| 2.5.2 | GitHub – Local Posture Gate | CI/CD | GitHub Actions | 5 | Pending | https://github.com/edamametechnologies/edamame_posture_action |
-| 3.1.1 | Domain Registration & Onboarding | Hub | Web | 3 | Pending | — |
-| 3.1.2 | Fleet Posture Visibility | Hub | Web | 4 | Pending | — |
-| 3.1.3 | Central Policy Management | Hub | Web | 5 | Pending | — |
-| 3.1.4 | Compliance Reporting & Audit | Hub | Web | 4 | Pending | — |
-| 3.1.5 | Conditional Access Integration | Hub | Web | 5 | Pending | — |
-| 3.1.5a | GitLab IP Allow List | Hub | Web/GitLab | 5 | Pending | https://github.com/edamametechnologies/integrations/wiki/Setting-Up-GitLab-for-Access-Control-Integration |
-| 3.1.5b | Netbird Policy‑Based Access | Hub | Web/Netbird | 5 | Pending | https://github.com/edamametechnologies/integrations/wiki/Setting-Up-Netbird-for-Access-Control-Integration |
-| 3.1.6 | Alerting and Notifications | Hub | Web | 4 | Pending | — |
-| 3.2.1 | Dashboard Performance at Scale | Hub | Web | 3 | Pending | — |
-| 3.2.2 | Integration Latency | Hub | Web | 4 | Pending | — |
-| 3.2.3 | Hub Reliability & Failover | Hub | Web | 4 | Pending | — |
-| 3.3.1 | Access Control and Roles | Hub | Web | 5 | Pending | — |
-| 3.3.2 | Data Protection in Hub | Hub | Web | 5 | Pending | — |
-| 3.3.3 | No Remote Command Execution | Hub | Web | 5 | Pending | — |
-| 3.3.4 | Integration Security | Hub | Web | 5 | Pending | — |
+| ID | Title | Area | Platforms | Criticality | Link |
+| --- | --- | --- | --- | --- | --- |
+| 1.1.1 | [Installation and Onboarding (macOS)](#tc-1.1.1) | Workstation | macOS | 3 | — |
+| 1.1.2 | [Installation and Onboarding (Windows)](#tc-1.1.2) | Workstation | Windows | 3 | — |
+| 1.1.3 | [Security Benchmark Audit and Scoring](#tc-1.1.3) | Workstation | macOS, Windows | 4 | — |
+| 1.1.4 | [One‑Click Remediation](#tc-1.1.4) | Workstation | macOS, Windows | 5 | — |
+| 1.1.5 | [Network Scanning and Discovery](#tc-1.1.5) | Workstation | macOS, Windows | 4 | — |
+| 1.1.6 | [Process‑Level Traffic Monitoring](#tc-1.1.6) | Workstation | macOS, Windows | 4 | — |
+| 1.1.7 | [Digital Identity Breach Check](#tc-1.1.7) | Workstation | macOS, Windows | 3 | — |
+| 1.1.8 | [Compliance Report Generation](#tc-1.1.8) | Workstation | macOS, Windows | 4 | — |
+| 2.1.1 | [CLI Setup in GitLab CI Pipeline](#tc-2.1.1) | CI/CD | GitLab runners | 4 | — |
+| 2.1.1a | [GitLab Posture Action Integration](#tc-2.1.1a) | CI/CD | GitLab runners | 4 | https://gitlab.com/edamametechnologies/edamame_posture_action |
+| 2.1.1b | [GitLab – Hub‑Connected Policy Enforcement](#tc-2.1.1b) | CI/CD | GitLab runners | 5 | — |
+| 2.1.1c | [GitLab – Local Posture Gate](#tc-2.1.1c) | CI/CD | GitLab runners | 5 | — |
+| 2.1.2 | [Cross‑Platform Runner Compatibility](#tc-2.1.2) | CI/CD | Linux/Windows/macOS | 3 | — |
+| 2.1.3 | [Runner Hardening Policy Enforcement](#tc-2.1.3) | CI/CD | GitLab runners | 5 | — |
+| 2.1.4 | [Egress Network Whitelist](#tc-2.1.4) | CI/CD | GitLab runners | 5 | — |
+| 2.2.1 | [Build Time Overhead](#tc-2.2.1) | CI/CD | GitLab/GitHub | 3 | — |
+| 2.2.2 | [Resource Usage on CI Runner](#tc-2.2.2) | CI/CD | GitLab/GitHub | 3 | — |
+| 2.3.1 | [Detect Insecure Runner Configs](#tc-2.3.1) | CI/CD | GitLab/GitHub | 4 | — |
+| 2.3.2 | [Supply Chain Attack Simulation](#tc-2.3.2) | CI/CD | GitLab/GitHub | 5 | — |
+| 2.3.3 | [No Secrets Leak via EDAMAME](#tc-2.3.3) | CI/CD | GitLab/GitHub | 5 | — |
+| 2.4.1 | [Ease of Integration and Docs](#tc-2.4.1) | CI/CD | GitLab/GitHub | 3 | — |
+| 2.4.2 | [Developer Acceptance and Flow](#tc-2.4.2) | CI/CD | GitLab/GitHub | 3 | — |
+| 2.4.3 | [Compatibility with CI Tools](#tc-2.4.3) | CI/CD | GitLab/GitHub | 3 | — |
+| 2.5.1 | [GitHub – Hub‑Connected Policy Enforcement](#tc-2.5.1) | CI/CD | GitHub Actions | 5 | https://github.com/edamametechnologies/edamame_posture_action |
+| 2.5.2 | [GitHub – Local Posture Gate](#tc-2.5.2) | CI/CD | GitHub Actions | 5 | https://github.com/edamametechnologies/edamame_posture_action |
+| 3.1.1 | [Domain Registration & Onboarding](#tc-3.1.1) | Hub | Web | 3 | — |
+| 3.1.2 | [Fleet Posture Visibility](#tc-3.1.2) | Hub | Web | 4 | — |
+| 3.1.3 | [Central Policy Management](#tc-3.1.3) | Hub | Web | 5 | — |
+| 3.1.4 | [Compliance Reporting & Audit](#tc-3.1.4) | Hub | Web | 4 | — |
+| 3.1.5 | [Conditional Access Integration](#tc-3.1.5) | Hub | Web | 5 | — |
+| 3.1.5a | [GitLab IP Allow List](#tc-3.1.5a) | Hub | Web/GitLab | 5 | https://github.com/edamametechnologies/integrations/wiki/Setting-Up-GitLab-for-Access-Control-Integration |
+| 3.1.5b | [Netbird Policy‑Based Access](#tc-3.1.5b) | Hub | Web/Netbird | 5 | https://github.com/edamametechnologies/integrations/wiki/Setting-Up-Netbird-for-Access-Control-Integration |
+| 3.1.6 | [Alerting and Notifications](#tc-3.1.6) | Hub | Web | 4 | — |
+| 3.2.1 | [Dashboard Performance at Scale](#tc-3.2.1) | Hub | Web | 3 | — |
+| 3.2.2 | [Integration Latency](#tc-3.2.2) | Hub | Web | 4 | — |
+| 3.2.3 | [Hub Reliability & Failover](#tc-3.2.3) | Hub | Web | 4 | — |
+| 3.3.1 | [Access Control and Roles](#tc-3.3.1) | Hub | Web | 5 | — |
+| 3.3.2 | [Data Protection in Hub](#tc-3.3.2) | Hub | Web | 5 | — |
+| 3.3.3 | [No Remote Command Execution](#tc-3.3.3) | Hub | Web | 5 | — |
+| 3.3.4 | [Integration Security](#tc-3.3.4) | Hub | Web | 5 | — |
 
-1. Workstation Protection – EDAMAME Security App (macOS & Windows)
+## 1. Workstation Protection – EDAMAME Security App (macOS & Windows)
 
 Objective: Ensure the EDAMAME Security desktop application installs and runs on both macOS and Windows, providing continuous endpoint posture assessment and remediation without impacting user productivity
 .
 
-1.1 Functional Tests (Workstation App)
+### 1.1 Functional Tests (Workstation App)
 
-Test Case 1.1.1: Installation and Onboarding (macOS)
+#### <a id="tc-1.1.1"></a> Test Case 1.1.1: Installation and Onboarding (macOS)
+
+[Back to summary](#summary)
+
 Steps:
 
 Download the EDAMAME Security app for macOS from the official EDAMAME source.
@@ -92,7 +95,10 @@ The user is presented with an overview of their device’s security posture afte
 
 No system instability or crashes occur during installation or first launch.
 
-Test Case 1.1.2: Installation and Onboarding (Windows)
+#### <a id="tc-1.1.2"></a> Test Case 1.1.2: Installation and Onboarding (Windows)
+
+[Back to summary](#summary)
+
 Steps:
 
 Download the EDAMAME Security app installer for Windows from the official EDAMAME source.
@@ -112,7 +118,10 @@ No firewall or SmartScreen blocks are encountered; if they are, the app provides
 
 The application UI appears and shows initial security posture or dashboard.
 
-Test Case 1.1.3: Security Benchmark Audit and Scoring
+#### <a id="tc-1.1.3"></a> Test Case 1.1.3: Security Benchmark Audit and Scoring
+
+[Back to summary](#summary)
+
 Steps:
 
 Within the EDAMAME app, initiate a full security audit/scan of the system.
@@ -131,7 +140,10 @@ Any failed checks or warnings are clearly listed (e.g. “Firewall disabled” o
 The results are consistent across platforms: the same misconfiguration yields similar warnings on both Mac and Windows (ensuring the cross-platform assessment engine provides consistent evaluations
 ).
 
-Test Case 1.1.4: One-Click Remediation of Issues
+#### <a id="tc-1.1.4"></a> Test Case 1.1.4: One-Click Remediation of Issues
+
+[Back to summary](#summary)
+
 Steps:
 
 Identify a reported issue from the audit (e.g. firewall disabled...).
@@ -152,7 +164,10 @@ Re-running the security audit reflects the change (the fixed issue no longer app
 If an issue cannot be auto-fixed (requires manual steps), the assistant should explain the risk and guide the user through steps
 , maintaining a user-friendly approach.
 
-Test Case 1.1.5: Network Scanning and Device Discovery
+#### <a id="tc-1.1.5"></a> Test Case 1.1.5: Network Scanning and Device Discovery
+
+[Back to summary](#summary)
+
 Steps:
 
 Connect the workstation to a local network with a few other devices.
@@ -173,7 +188,10 @@ This operation should not disrupt network performance noticeably while scanning.
 
 If run on both macOS and Windows, both should yield comparable scanning capability. Ensure that required permissions (like ping/ARP or packet capture privileges) are correctly handled by the app on each OS.
 
-Test Case 1.1.6: Process-Level Traffic Monitoring
+#### <a id="tc-1.1.6"></a> Test Case 1.1.6: Process-Level Traffic Monitoring
+
+[Back to summary](#summary)
+
 Steps:
 
 Open a few applications on the workstation that generate network traffic (e.g. web browser streaming video, or a command-line making API calls).
@@ -196,7 +214,10 @@ No significant performance degradation occurs during monitoring (the system rema
 
 The user can drill down into details for suspicious traffic, guided by the AI assistant to investigate further if needed.
 
-Test Case 1.1.7: Digital Identity Breach Check
+#### <a id="tc-1.1.7"></a> Test Case 1.1.7: Digital Identity Breach Check
+
+[Back to summary](#summary)
+
 Steps:
 
 Configure the app with a user’s email (if not already, perhaps during onboarding it asks for an email to monitor breaches).
@@ -216,7 +237,10 @@ If no breach is found, it confirms that the identity appears secure.
 
 The feature should work on both OS platforms similarly, requiring internet access to fetch breach data.
 
-Test Case 1.1.8: Compliance Report Generation
+#### <a id="tc-1.1.8"></a> Test Case 1.1.8: Compliance Report Generation
+
+[Back to summary](#summary)
+
 Steps:
 
 After remediating issues, use the EDAMAME app’s option to generate a compliance report (e.g. for SOC2 or ISO27001).
@@ -237,9 +261,12 @@ This is completed with a single click from the user’s perspective
 
 Verify that the report does not expose sensitive personal data – it should focus on security configuration and compliance metrics (aligning with EDAMAME’s privacy-first approach).
 
-1.2 Performance Tests (Workstation App)
+### 1.2 Performance Tests (Workstation App)
 
-Test Case 1.2.1: Resource Utilization During Scans
+#### <a id="tc-1.2.1"></a> Test Case 1.2.1: Resource Utilization During Scans
+
+[Back to summary](#summary)
+
 Steps:
 
 Monitor system CPU and memory usage while EDAMAME Security performs a full system audit (as in test 1.1.3).
@@ -257,7 +284,10 @@ The app’s presence (when idle, not actively scanning) should have minimal impa
 
 On both Mac and Windows, performance should be comparable; no obvious inefficiencies on one platform versus the other.
 
-Test Case 1.2.2: Continuous Monitoring Overhead
+#### <a id="tc-1.2.2"></a> Test Case 1.2.2: Continuous Monitoring Overhead
+
+[Back to summary](#summary)
+
 Steps:
 
 Leave the EDAMAME app running in the background for an extended period (e.g. a full workday).
@@ -276,9 +306,12 @@ Memory usage should remain stable over time (no sustained memory leak).
 
 Any scheduled tasks (like a daily compliance check or update) should be quick and possibly deferred when system is idle to avoid interrupting work.
 
-1.3 Security Tests (Workstation App)
+### 1.3 Security Tests (Workstation App)
 
-Test Case 1.3.1: Detection of Non-Compliance and Vulnerabilities
+#### <a id="tc-1.3.1"></a> Test Case 1.3.1: Detection of Non-Compliance and Vulnerabilities
+
+[Back to summary](#summary)
+
 Steps:
 
 Intentionally introduce known security weaknesses on a test machine (e.g., install an outdated browser with known vulnerabilities, disable antivirus, or leave SSH service running with default config).
@@ -296,7 +329,10 @@ EDAMAME’s threat detection scoring system should reflect these issues in a low
 
 If automatic remediation is possible (e.g. turning on a disabled security setting), the app offers it; if not (e.g. updating third-party software), it advises the user on steps.
 
-Test Case 1.3.2: Privacy and Data Security
+#### <a id="tc-1.3.2"></a> Test Case 1.3.2: Privacy and Data Security
+
+[Back to summary](#summary)
+
 Steps:
 
 Use network analysis tools to monitor what data EDAMAME Security transmits from the workstation while performing scans or reporting to the Hub (if connected).
@@ -317,7 +353,10 @@ The “reporting-only” architecture is verified: for example, an admin on the 
 
 All communications should be encrypted (HTTPS or other secure channels) when the app contacts EDAMAME services (Hub or update servers).
 
-Test Case 1.3.3: Endpoint Conditional Access Signals
+#### <a id="tc-1.3.3"></a> Test Case 1.3.3: Endpoint Conditional Access Signals
+
+[Back to summary](#summary)
+
 Steps:
 
 (If EDAMAME Hub integration is enabled) Mark the test workstation as “untrusted” by creating a policy in Hub that this device is non-compliant (e.g. by failing a check).
@@ -337,9 +376,12 @@ Once the user fixes the compliance issues and the app reports an improved postur
 
 This test validates the Zero Trust integration pipeline end-to-end with the workstation agent.
 
-1.4 Usability Tests (Workstation App)
+### 1.4 Usability Tests (Workstation App)
 
-Test Case 1.4.1: User Interface Clarity and Guidance
+#### <a id="tc-1.4.1"></a> Test Case 1.4.1: User Interface Clarity and Guidance
+
+[Back to summary](#summary)
+
 Steps:
 
 Navigate through the EDAMAME app’s interface on both Mac and Windows. Visit sections like Dashboard, Scan Results, Network Monitor, Settings.
@@ -359,7 +401,10 @@ Dark mode or customization (if offered) works correctly – not required by spec
 The app does not nag or annoy the user; notifications are meaningful and not too frequent, respecting the developer’s workflow (no “agent fatigue” as criticized in traditional MDMs
 ).
 
-Test Case 1.4.2: Cross-Platform UX Consistency
+#### <a id="tc-1.4.2"></a> Test Case 1.4.2: Cross-Platform UX Consistency
+
+[Back to summary](#summary)
+
 Steps:
 
 Use the EDAMAME app on macOS and on Windows side by side for similar tasks (running a scan, viewing a report, fixing an issue).
@@ -375,7 +420,10 @@ The documentation or in-app hints for each platform cover those differences so t
 
 The EDAMAME Helper’s presence on Mac/Windows is mostly invisible to the user except when elevation is needed (then a standard OS prompt appears asking to allow changes).
 
-Test Case 1.4.3: Self-Service and Autonomy
+#### <a id="tc-1.4.3"></a> Test Case 1.4.3: Self-Service and Autonomy
+
+[Back to summary](#summary)
+
 Steps:
 
 Attempt common tasks without admin intervention: e.g. developer installs the app on their own, fixes issues, and generates a report for their manager.
@@ -393,15 +441,18 @@ No need for the user to have special privileges beyond their normal workstation 
 
 The process to link the device to an organization’s EDAMAME Hub (if applicable) is clearly guided in-app (e.g. entering an invite code or logging in to the Hub through the app).
 
-2. CI/CD Pipeline Protection – EDAMAME Posture CLI (GitLab CI)
+## 2. CI/CD Pipeline Protection – EDAMAME Posture CLI (GitLab CI)
 
 Objective: Validate that the EDAMAME Posture CLI can be integrated into CI pipelines (with focus on GitLab CI) to enforce security posture checks on CI/CD runners, without causing significant build delays or complexity
 . Ensure it can detect insecure runner configurations, monitor network traffic during builds, and fail pipelines when policies are violated
 .
 
-2.1 Functional Tests (CI/CD CLI)
+### 2.1 Functional Tests (CI/CD CLI)
 
-Test Case 2.1.1: CLI Setup in GitLab CI Pipeline
+#### <a id="tc-2.1.1"></a> Test Case 2.1.1: CLI Setup in GitLab CI Pipeline
+
+[Back to summary](#summary)
+
 Steps:
 
 Add EDAMAME Posture to a GitLab CI pipeline. For example, in a .gitlab-ci.yml, include a job that downloads the EDAMAME CLI (or use the provided GitLab CI template/integration
@@ -422,7 +473,10 @@ The integration does not require excessive configuration – minimal setup yield
 
 Pipeline log shows EDAMAME’s output clearly (e.g. “All checks passed. Score 2.5/3.0” or “Non-compliance: Disk not encrypted”).
 
-Test Case 2.1.1a: GitLab Posture Action Integration (edamame_posture_action)
+#### <a id="tc-2.1.1a"></a> Test Case 2.1.1a: GitLab Posture Action Integration (edamame_posture_action)
+
+[Back to summary](#summary)
+
 Steps:
 
 Include the official EDAMAME GitLab posture action in a test project’s .gitlab-ci.yml using the published template or include mechanism described in the project
@@ -440,7 +494,10 @@ When policy thresholds are set (minimum score or no critical findings), a non-co
 
 Action outputs (artifacts or console logs) are concise and suitable for gating subsequent stages.
 
-Test Case 2.1.1b: GitLab – Hub‑Connected Policy Enforcement
+#### <a id="tc-2.1.1b"></a> Test Case 2.1.1b: GitLab – Hub‑Connected Policy Enforcement
+
+[Back to summary](#summary)
+
 Steps:
 
 Run EDAMAME Posture in connected mode by passing Hub credentials via CI variables and requiring compliance against an org policy. Use the posture action or CLI wrapper.
@@ -449,7 +506,10 @@ Expected Outcome:
 
 The job connects to the Hub, enforces the specified policy, and fails when the runner is not compliant with the org baseline.
 
-Test Case 2.1.1c: GitLab – Local Posture Gate
+#### <a id="tc-2.1.1c"></a> Test Case 2.1.1c: GitLab – Local Posture Gate
+
+[Back to summary](#summary)
+
 Steps:
 
 Run EDAMAME Posture without Hub credentials to validate local-only checks and optional network monitoring; enforce a minimum score.
@@ -458,7 +518,10 @@ Expected Outcome:
 
 The job runs without Hub connectivity, evaluates local posture, and gates the pipeline based on minimum score or findings.
 
-Test Case 2.1.2: Cross-Platform Runner Compatibility
+#### <a id="tc-2.1.2"></a> Test Case 2.1.2: Cross-Platform Runner Compatibility
+
+[Back to summary](#summary)
+
 Steps:
 
 Repeat a simple EDAMAME posture check job on different GitLab runners: one Linux, one Windows, one macOS (if runners for all are available).
@@ -475,7 +538,10 @@ The results are consistent in format. If the different OS runners have different
 
 Any OS-specific edge cases (like requiring Administrator on Windows runner for certain checks) are handled gracefully or documented. The pipeline should not hang or fail due to OS differences.
 
-Test Case 2.1.3: Runner Hardening Policy Enforcement
+#### <a id="tc-2.1.3"></a> Test Case 2.1.3: Runner Hardening Policy Enforcement
+
+[Back to summary](#summary)
+
 Steps:
 
 Define a minimum security policy for the CI runner using EDAMAME CLI options (e.g. require a minimum security score of 2.0 and no critical findings).
@@ -491,7 +557,10 @@ The EDAMAME CLI harden the runner, fixing misconfigured elements. The pipeline p
 The pipeline continues normally. This ensures that builds only proceed on secure, compliant runners
  – verifying the gating functionality.
 
-Test Case 2.1.4: Egress Network Traffic Whitelist
+#### <a id="tc-2.1.4"></a> Test Case 2.1.4: Egress Network Traffic Whitelist
+
+[Back to summary](#summary)
+
 Steps:
 
 Create a network whitelist JSON defining allowed domains/IPs for build processes (for example, only the package repository and known APIs).
@@ -512,9 +581,12 @@ This test confirms EDAMAME’s anomaly detection for supply chain attacks.
 
 Allowed connections (e.g. fetching dependencies from known hosts) should pass normally, so that builds aren’t broken by legitimate traffic – EDAMAME should only flag the out-of-policy traffic.
 
-2.2 Performance Tests (CI/CD CLI)
+### 2.2 Performance Tests (CI/CD CLI)
 
-Test Case 2.2.1: Build Time Overhead
+#### <a id="tc-2.2.1"></a> Test Case 2.2.1: Build Time Overhead
+
+[Back to summary](#summary)
+
 Steps:
 
 Measure the duration of a standard CI pipeline without EDAMAME in it (baseline).
@@ -536,7 +608,10 @@ If the pipeline is configured to auto-remediate issues, check that such remediat
 
 Confirm that even under heavy load (multiple concurrent pipelines), the EDAMAME checks don’t create bottlenecks (each runner handles its own posture check without needing a slow centralized query).
 
-Test Case 2.2.2: Resource Usage on CI Runner
+#### <a id="tc-2.2.2"></a> Test Case 2.2.2: Resource Usage on CI Runner
+
+[Back to summary](#summary)
+
 Steps:
 
 During a pipeline run with EDAMAME, monitor the CI runner’s CPU/memory (this might involve accessing runner metrics or logging resource usage in the job).
@@ -554,9 +629,12 @@ If multiple jobs on the same runner use EDAMAME concurrently, verify that there�
 The network monitoring component should not significantly throttle network speeds; it’s mostly observing packets (if using eBPF/pCap, it should be efficient
 ).
 
-2.3 Security Tests (CI/CD CLI)
+### 2.3 Security Tests (CI/CD CLI)
 
-Test Case 2.3.1: Detection of Insecure Runner Configurations
+#### <a id="tc-2.3.1"></a> Test Case 2.3.1: Detection of Insecure Runner Configurations
+
+[Back to summary](#summary)
+
 Steps:
 
 Prepare a CI runner with several security issues: e.g., an outdated OS image, missing critical patches, unnecessary services running, etc. (If using a Docker executor, use an image intentionally configured poorly.)
@@ -571,7 +649,10 @@ It should assign a lower security score to such a runner and ideally prevent the
 
 Ensure it catches a variety of issues.
 
-Test Case 2.3.2: Supply Chain Attack Simulation
+#### <a id="tc-2.3.2"></a> Test Case 2.3.2: Supply Chain Attack Simulation
+
+[Back to summary](#summary)
+
 Steps:
 
 Simulate a scenario similar to the one described by EDAMAME (the compromised GitHub Action case
@@ -588,7 +669,10 @@ The pipeline fails or at least logs a high-severity warning, preventing the mali
 Check that EDAMAME logs the context: which process or command triggered the connection, and to where, so developers can investigate. This information is crucial for incident response (and EDAMAME advertises detailed logs for such events
 ).
 
-Test Case 2.3.3: No Secrets Leak via EDAMAME
+#### <a id="tc-2.3.3"></a> Test Case 2.3.3: No Secrets Leak via EDAMAME
+
+[Back to summary](#summary)
+
 Steps:
 
 Examine the pipeline environment and outputs to ensure EDAMAME does not inadvertently log sensitive information (like secret env vars).
@@ -604,9 +688,12 @@ Any data sent to EDAMAME Hub from the pipeline (if using an enterprise setup) sh
 
 Essentially, using EDAMAME in CI should not introduce new security risks; verify this by reviewing all outputs and transmissions.
 
-2.4 Usability Tests (CI/CD CLI)
+### 2.4 Usability Tests (CI/CD CLI)
 
-Test Case 2.4.1: Ease of Integration and Documentation
+#### <a id="tc-2.4.1"></a> Test Case 2.4.1: Ease of Integration and Documentation
+
+[Back to summary](#summary)
+
 Steps:
 
 Follow EDAMAME’s official guide or README for adding the CLI to GitLab (and possibly GitHub for comparison).
@@ -624,7 +711,10 @@ If we had to guess or troubleshoot, that indicates documentation could be improv
 
 The CLI outputs should be developer-friendly. If a posture check fails, the message should clearly state why, not just “exit code 1”. For instance, “Security posture failed: Unencrypted disk” should be visible to help devs quickly address the issue.
 
-Test Case 2.4.2: Developer Acceptance and Pipeline Flow
+#### <a id="tc-2.4.2"></a> Test Case 2.4.2: Developer Acceptance and Pipeline Flow
+
+[Back to summary](#summary)
+
 Steps:
 
 Conduct a run where the EDAMAME check passes and the pipeline succeeds normally.
@@ -643,7 +733,10 @@ The team’s adoption of EDAMAME in CI should be smooth: if someone accidentally
 
 Also, verify that disabling or bypassing EDAMAME for a specific pipeline (if needed in emergencies) is possible and documented, to not block deployments – and that this requires conscious action (so devs can’t easily ignore it without approval).
 
-Test Case 2.4.3: Compatibility with Existing CI Tools
+#### <a id="tc-2.4.3"></a> Test Case 2.4.3: Compatibility with Existing CI Tools
+
+[Back to summary](#summary)
+
 Steps:
 
 Use EDAMAME CLI in a pipeline that also has other common CI tools (linters, test frameworks, maybe another security scanner) to see if there is any conflict.
@@ -660,9 +753,12 @@ If using Docker-in-Docker or similar, EDAMAME’s network monitoring should stil
 The addition of EDAMAME doesn’t require re-architecting the pipeline – it’s an unobtrusive addition that complements existing DevSecOps tools
 .
 
-2.5 GitHub Actions – EDAMAME Posture
+### 2.5 GitHub Actions – EDAMAME Posture
 
-Test Case 2.5.1: GitHub – Hub‑Connected Policy Enforcement
+#### <a id="tc-2.5.1"></a> Test Case 2.5.1: GitHub – Hub‑Connected Policy Enforcement
+
+[Back to summary](#summary)
+
 Steps:
 
 Use the official EDAMAME GitHub Action to start the posture process connected to Hub and enforce a policy.
@@ -671,7 +767,10 @@ Expected Outcome:
 
 Workflow connects to Hub, enforces the org policy, and fails on non-compliance with a clear message.
 
-Test Case 2.5.2: GitHub – Local Posture Gate
+#### <a id="tc-2.5.2"></a> Test Case 2.5.2: GitHub – Local Posture Gate
+
+[Back to summary](#summary)
+
 Steps:
 
 Run in disconnected mode with local policy checks and network scanning; enforce minimum score and optional whitelist conformance.
@@ -680,14 +779,17 @@ Expected Outcome:
 
 Workflow runs without Hub connectivity, monitors egress, enforces minimum score, and fails on whitelist exceptions if configured.
 
-3. Administration & Monitoring – EDAMAME Hub Dashboard
+## 3. Administration & Monitoring – EDAMAME Hub Dashboard
 
 Objective: Verify that the EDAMAME Hub SaaS platform allows security administrators and team leads to gain visibility into all enrolled devices and CI pipelines, enforce policies centrally, and integrate with identity or access management systems. Ensure administrative features work without invading endpoint privacy, in line with “user-up security” principles
 .
 
-3.1 Functional Tests (Hub & Admin)
+### 3.1 Functional Tests (Hub & Admin)
 
-Test Case 3.1.1: Domain Registration and Team Onboarding
+#### <a id="tc-3.1.1"></a> Test Case 3.1.1: Domain Registration and Team Onboarding
+
+[Back to summary](#summary)
+
 Steps:
 
 Sign up for EDAMAME Hub (use the free plan or a test enterprise domain)
@@ -709,7 +811,10 @@ Once a user installs EDAMAME Security and signs in to link to the domain, their 
 
 No admin privileges on the user’s machine were needed beyond the user running the app and accepting the invite – reflecting that even contractors can onboard easily without IT support.
 
-Test Case 3.1.2: Fleet Posture Visibility
+#### <a id="tc-3.1.2"></a> Test Case 3.1.2: Fleet Posture Visibility
+
+[Back to summary](#summary)
+
 Steps:
 
 On the Hub dashboard, view the list of all enrolled endpoints (developer laptops, etc.) and CI/CD nodes (if any reporting in).
@@ -729,7 +834,10 @@ The data is updated continuously or at least regularly (e.g. if a user fixes an 
 Sensitive personal data is abstracted – e.g., the admin might see “Personal device of Alice – Compliant” but not be able to dig into personal files. The information provided is strictly security posture and compliance-related, aligning with No Admin Abuse (reporting-only data)
 .
 
-Test Case 3.1.3: Central Policy Definition and Deployment
+#### <a id="tc-3.1.3"></a> Test Case 3.1.3: Central Policy Definition and Deployment
+
+[Back to summary](#summary)
+
 Steps:
 
 In the Hub, navigate to the policy management section.
@@ -750,7 +858,10 @@ On the user side, the EDAMAME app could inform them of the new requirement (if t
 
 The process of distributing the policy is seamless – no manual reconfiguration on each device, proving the value of a central Hub.
 
-Test Case 3.1.4: Compliance Reporting and Audit Trails
+#### <a id="tc-3.1.4"></a> Test Case 3.1.4: Compliance Reporting and Audit Trails
+
+[Back to summary](#summary)
+
 Steps:
 
 Use the Hub’s reporting feature to generate an aggregated compliance report covering all devices and pipelines in the domain for a given period.
@@ -769,7 +880,10 @@ Historical posture of a given device can be viewed (to verify, for example, that
 
 Ensure these logs include CI pipelines as well.
 
-Test Case 3.1.5: Conditional Access Integration (IdP/Repo/VPN)
+#### <a id="tc-3.1.5"></a> Test Case 3.1.5: Conditional Access Integration (IdP/Repo/VPN)
+
+[Back to summary](#summary)
+
 Steps:
 
 In the Hub or Integrations section, configure an integration with an Identity Provider (e.g. Azure AD Entra ID Conditional Access or Google Context-Aware Access) or directly with a resource like GitHub/GitLab.
@@ -795,7 +909,10 @@ The Hub’s integration engine should allow fairly easy setup for these rules (m
 
 Verify that turning the device back to compliant (e.g., re-enabling that security setting and rescanning) triggers an update and subsequently access is restored, ideally in near-real-time.
 
-Test Case 3.1.5a: GitLab Conditional Access via IP Allow List
+#### <a id="tc-3.1.5a"></a> Test Case 3.1.5a: GitLab Conditional Access via IP Allow List
+
+[Back to summary](#summary)
+
 Steps:
 
 Follow the GitLab access control guide
@@ -811,7 +928,10 @@ When compliant, access succeeds from IPs published by the Hub; when non-complian
 
 Hub audit logs reflect policy evaluation events; GitLab settings reflect updated IP ranges as documented in the guide.
 
-Test Case 3.1.5b: Netbird Integration — Policy-Based Access Control
+#### <a id="tc-3.1.5b"></a> Test Case 3.1.5b: Netbird Integration — Policy-Based Access Control
+
+[Back to summary](#summary)
+
 Steps:
 
 Follow the Netbird setup guide
@@ -829,7 +949,10 @@ Compliant device can reach the protected resource; non-compliant device is block
 
 Hub shows near-real-time posture changes and corresponding Netbird group/route updates; reversing the non-compliance restores access promptly.
 
-Test Case 3.1.6: Alerting and Notifications
+#### <a id="tc-3.1.6"></a> Test Case 3.1.6: Alerting and Notifications
+
+[Back to summary](#summary)
+
 Steps:
 
 Intentionally cause a security incident or policy violation (e.g., a device becomes non-compliant or a pipeline fails due to security) in the EDAMAME environment.
@@ -845,9 +968,12 @@ If multiple integrations exist, verify where the alert shows up (e.g., integrate
 
 Ensure that acknowledging or resolving an alert in the Hub is possible (mark as resolved once handled), to keep the admin workflow clear.
 
-3.2 Performance Tests (Hub & Admin)
+### 3.2 Performance Tests (Hub & Admin)
 
-Test Case 3.2.1: Dashboard Performance with Scale
+#### <a id="tc-3.2.1"></a> Test Case 3.2.1: Dashboard Performance with Scale
+
+[Back to summary](#summary)
+
 Steps:
 
 Simulate having a large number of devices (if possible, by onboarding many dummy devices or using a demo environment that mimics scale).
@@ -863,7 +989,10 @@ Backend processing (like generating the compliance report across 100+ devices) s
 
 No timeouts or browser hangs should occur at realistic scales for small to mid-size companies (for enterprise scale, if we cannot test thousands, ensure at least the design claims to support it – likely yes, since they target enterprise usage).
 
-Test Case 3.2.2: Integration Latency
+#### <a id="tc-3.2.2"></a> Test Case 3.2.2: Integration Latency
+
+[Back to summary](#summary)
+
 Steps:
 
 Measure the time between a device’s posture change and that change reflecting in an integrated system. For example, how quickly after a device becomes non-compliant does the IdP get updated to block access.
@@ -880,9 +1009,12 @@ The Hub’s design likely uses cryptographic attestations and continuous reporti
 
 If the system employs any caching, ensure that compliance revocation isn’t delayed (security-critical). For example, a device falling out of compliance might immediately trigger a token revocation or similar.
 
-3.3 Security Tests (Hub & Admin)
+### 3.3 Security Tests (Hub & Admin)
 
-Test Case 3.3.1: Access Control and Roles
+#### <a id="tc-3.3.1"></a> Test Case 3.3.1: Access Control and Roles
+
+[Back to summary](#summary)
+
 Steps:
 
 Create multiple user roles in the EDAMAME Hub (if supported): e.g. an org admin, a team manager, a read-only auditor.
@@ -898,7 +1030,10 @@ Attempting an unauthorized action (say, a read-only user trying to toggle a poli
 
 This ensures the Hub itself doesn’t become a security weakness – only trusted admins can make high-impact changes.
 
-Test Case 3.3.2: Data Protection in Hub
+#### <a id="tc-3.3.2"></a> Test Case 3.3.2: Data Protection in Hub
+
+[Back to summary](#summary)
+
 Steps:
 
 Inspect how data is stored or transmitted in the Hub (this might involve using the browser dev tools to see network calls, ensuring they are HTTPS, etc.).
@@ -916,7 +1051,10 @@ Also, if available, test two-factor authentication for Hub admin login (security
 
 Finally, confirm that EDAMAME Hub’s own security posture is maintained (this may be out-of-scope to test ourselves, but any visible indicators like certificates, CSP in the web app, etc., should be noted).
 
-Test Case 3.3.3: No Remote Command Execution
+#### <a id="tc-3.3.3"></a> Test Case 3.3.3: No Remote Command Execution
+
+[Back to summary](#summary)
+
 Steps:
 
 As an admin, search the Hub for any feature that allows sending a command or controlling a device (for instance, some MDMs allow wiping a device or installing software remotely).
@@ -934,7 +1072,10 @@ This is actually a positive security feature (reduces risk of abuse). If we do n
 By confirming no unauthorized remote control, we verify EDAMAME’s suitability for scenarios with contractors and BYOD, where overreach is a concern
 .
 
-Test Case 3.3.4: Integration Security
+#### <a id="tc-3.3.4"></a> Test Case 3.3.4: Integration Security
+
+[Back to summary](#summary)
+
 Steps:
 
 Examine the tokens/credentials used for any configured integrations (IdPs, etc.) in the Hub settings.
@@ -950,9 +1091,12 @@ No integration should weaken the security posture; e.g., granting EDAMAME integr
 
 If multiple integrations are set, ensure isolation (a compromise in one integration’s credentials shouldn’t affect others; but this is more of design – at least check UI separation and any cross-integration references).
 
-3.4 Usability Tests (Hub & Admin)
+### 3.4 Usability Tests (Hub & Admin)
 
-Test Case 3.4.1: Admin Dashboard Usability
+#### <a id="tc-3.4.1"></a> Test Case 3.4.1: Admin Dashboard Usability
+
+[Back to summary](#summary)
+
 Steps:
 
 As a security admin user, navigate through the EDAMAME Hub’s main sections: Overview, Devices, Policies, Integrations, Reports, etc.
@@ -970,7 +1114,10 @@ The wording in the admin UI is clear – e.g., it might avoid overly technical l
 
 No significant bugs like misaligned elements or broken links in the interface.
 
-Test Case 3.4.2: Policy Management UX
+#### <a id="tc-3.4.2"></a> Test Case 3.4.2: Policy Management UX
+
+[Back to summary](#summary)
+
 Steps:
 
 Use the policy editor UI to change a policy (for instance, add a requirement or toggle a setting).
@@ -987,7 +1134,10 @@ Changing a policy should prompt confirmation if it’s going to mark many device
 The ability to “rollback” or edit policies is important (similar to how EDAMAME app offers rollback for system changes
 ). If we save a bad policy, we should be able to disable or delete it easily.
 
-Test Case 3.4.3: Support and Guidance for Admins
+#### <a id="tc-3.4.3"></a> Test Case 3.4.3: Support and Guidance for Admins
+
+[Back to summary](#summary)
+
 Steps:
 
 Explore any help tooltips, documentation links, or AI assistant features available in the Hub for admins.
@@ -1004,7 +1154,10 @@ If we encounter an unclear metric or term on the dashboard, hovering or clicking
 
 The presence of these aids confirms EDAMAME’s focus on practical guidance for users at all levels, not just throwing data at them.
 
-Test Case 3.4.4: Multi-Platform Admin Access
+#### <a id="tc-3.4.4"></a> Test Case 3.4.4: Multi-Platform Admin Access
+
+[Back to summary](#summary)
+
 Steps:
 
 Access the EDAMAME Hub using different browsers and devices (e.g., Chrome on Windows, Safari on Mac, maybe a tablet browser).
