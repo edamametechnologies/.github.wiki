@@ -155,7 +155,7 @@ Expected Outcome:
 
 The app successfully fixes common security issues automatically without requiring deep security expertise from the user.
 
-For example, clicking “Fix” on “Firewall off” should enable the firewall.
+For example, clicking “Push to execute” on “Local firewall off” should enable the firewall.
 
 The app provides feedback (notification or updated status) that the issue was resolved.
 
@@ -196,7 +196,7 @@ Steps:
 
 Open a few applications on the workstation that generate network traffic (e.g. web browser streaming video, or a command-line making API calls).
 
-Enable EDAMAME’s traffic monitoring feature for a fixed duration (if available, e.g. “Monitor network for 5 minutes”).
+Enable EDAMAME’s traffic monitoring feature
 
 After monitoring, inspect the traffic report in the app.
 Expected Outcome:
@@ -243,9 +243,10 @@ The feature should work on both OS platforms similarly, requiring internet acces
 
 Steps:
 
-After remediating issues, use the EDAMAME app’s option to generate a compliance report (e.g. for SOC2 or ISO27001).
+After remediating issues, use the EDAMAME app’s option to generate a compliance report (e.g. for SOC2 or ISO27001) in the Trust tab.
 
 Save or view the generated report.
+
 Expected Outcome:
 
 The app produces a tamper-proof compliance report that summarizes the device’s security posture
@@ -256,8 +257,7 @@ The report is digitally signed or has a verification mechanism to prove its auth
 
 The content includes key security settings/status (disk encryption, OS version, AV status, etc.) required by standards.
 
-This is completed with a single click from the user’s perspective
-, demonstrating ease of use for, say, a contractor proving their laptop meets client security requirements.
+This is completed with a single click from the user’s perspective, demonstrating ease of use for, say, a contractor proving their laptop meets client security requirements.
 
 Verify that the report does not expose sensitive personal data – it should focus on security configuration and compliance metrics (aligning with EDAMAME’s privacy-first approach).
 
@@ -272,6 +272,7 @@ Steps:
 Monitor system CPU and memory usage while EDAMAME Security performs a full system audit (as in test 1.1.3).
 
 Measure the time taken for the scan to complete on typical hardware.
+
 Expected Outcome:
 
 The scanning process is efficient, leveraging EDAMAME’s optimized core (Rust-based engine) for asynchronous, resource-efficient operation
