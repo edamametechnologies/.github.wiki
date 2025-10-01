@@ -34,6 +34,14 @@ Coverage includes functional, performance, security, and usability validation. I
 | 1.1.6 | [Process‑Level Traffic Monitoring](#tc-1.1.6) | Workstation | macOS, Windows | 4 | — |
 | 1.1.7 | [Digital Identity Breach Check](#tc-1.1.7) | Workstation | macOS, Windows | 3 | — |
 | 1.1.8 | [Compliance Report Generation](#tc-1.1.8) | Workstation | macOS, Windows | 4 | — |
+| 1.2.1 | [Resource Utilization During Scans](#tc-1.2.1) | Workstation | macOS, Windows | 3 | — |
+| 1.2.2 | [Continuous Monitoring Overhead](#tc-1.2.2) | Workstation | macOS, Windows | 3 | — |
+| 1.3.1 | [Detection of Non-Compliance and Vulnerabilities](#tc-1.3.1) | Workstation | macOS, Windows | 4 | — |
+| 1.3.2 | [Privacy and Data Security](#tc-1.3.2) | Workstation | macOS, Windows | 5 | — |
+| 1.3.3 | [Endpoint Conditional Access Signals](#tc-1.3.3) | Workstation | macOS, Windows | 5 | — |
+| 1.4.1 | [User Interface Clarity and Guidance](#tc-1.4.1) | Workstation | macOS, Windows | 3 | — |
+| 1.4.2 | [Cross-Platform UX Consistency](#tc-1.4.2) | Workstation | macOS, Windows | 3 | — |
+| 1.4.3 | [Self-Service and Autonomy](#tc-1.4.3) | Workstation | macOS, Windows | 3 | — |
 | 2.1.1 | [CLI Setup in GitLab CI Pipeline](#tc-2.1.1) | CI/CD | GitLab runners | 4 | — |
 | 2.1.1a | [GitLab Posture Action Integration](#tc-2.1.1a) | CI/CD | GitLab runners | 4 | https://gitlab.com/edamametechnologies/edamame_posture_action |
 | 2.1.1b | [GitLab – Hub‑Connected Policy Enforcement](#tc-2.1.1b) | CI/CD | GitLab runners | 5 | — |
@@ -66,7 +74,10 @@ Coverage includes functional, performance, security, and usability validation. I
 | 3.3.2 | [Data Protection in Hub](#tc-3.3.2) | Hub | Web | 5 | — |
 | 3.3.3 | [No Remote Command Execution](#tc-3.3.3) | Hub | Web | 5 | — |
 | 3.3.4 | [Integration Security](#tc-3.3.4) | Hub | Web | 5 | — |
-
+| 3.4.1 | [Admin Dashboard Usability](#tc-3.4.1) | Hub | Web | 3 | — |
+| 3.4.2 | [Policy Management UX](#tc-3.4.2) | Hub | Web | 3 | — |
+| 3.4.3 | [Support and Guidance for Admins](#tc-3.4.3) | Hub | Web | 3 | — |
+| 3.4.4 | [Multi-Platform Admin Access](#tc-3.4.4) | Hub | Web | 3 | — |
 ## 1. Workstation Protection – EDAMAME Security App (macOS & Windows)
 
 Objective: Ensure the EDAMAME Security desktop application installs and runs on both macOS and Windows, providing continuous endpoint posture assessment and remediation without impacting user productivity
