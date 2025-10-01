@@ -323,7 +323,7 @@ Expected Outcome:
 The app should flag known vulnerabilities or misconfigurations. For instance, it might warn about an outdated software version or a critical vulnerability in the OS environment
  (though that example was CI-focused, the underlying engine should similarly identify local vuln/misconfig).
 
-For each issue, the app’s AI explanation should clearly describe the risk (e.g. “Outdated Chrome browser – contains known CVEs that could be exploited”).
+For each issue, the app’s explanation should clearly describe the risk (e.g. “Outdated Chrome browser – contains known CVEs that could be exploited”).
 
 EDAMAME’s threat detection scoring system should reflect these issues in a lower security score
 .
