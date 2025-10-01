@@ -368,7 +368,7 @@ Expected Outcome:
 Because the device does not meet security posture requirements, access to the protected resource should be denied, demonstrating EDAMAME’s conditional access control working in practice
 .
 
-For instance, if integrated with GitHub or Netbird VPN as described, the attempt should be blocked until the device posture is corrected
+For instance, if integrated with Gitlab or Netbird VPN as described, the attempt should be blocked until the device posture is corrected
 .
 
 The EDAMAME app should perhaps notify the user that their device is out of compliance for that resource (“Access to GitLab denied: endpoint security requirements not met”).
@@ -385,7 +385,7 @@ This test validates the Zero Trust integration pipeline end-to-end with the work
 
 Steps:
 
-Navigate through the EDAMAME app’s interface on both Mac and Windows. Visit sections like Dashboard, Scan Results, Network Monitor, Settings.
+Navigate through the EDAMAME app’s interface on both Mac and Windows. Visit sections like Advisor, Threats, Network, Trust.
 
 For each security finding or feature, note if guidance/tooltips are provided.
 Expected Outcome:
@@ -501,7 +501,7 @@ Action outputs (artifacts or console logs) are concise and suitable for gating s
 
 Steps:
 
-Run EDAMAME Posture in connected mode by passing Hub credentials via CI variables and requiring compliance against an org policy. Use the posture action or CLI wrapper.
+Run EDAMAME Posture in connected mode by passing user credentials via CI variables and requiring compliance against an org policy. Use the posture action or CLI wrapper.
 
 Expected Outcome:
 
@@ -841,11 +841,10 @@ Sensitive personal data is abstracted – e.g., the admin might see “Personal 
 
 Steps:
 
-In the Hub, navigate to the policy management section.
+In the Hub, navigate to the policy section.
 
 Create a security policy for the organization (for instance: “All devices must have disk encryption enabled and pass SOC2 baseline checks”). There may be preset standards (CIS, SOC2, etc.) or custom rules to configure.
 
-Save and apply this policy to all devices/domain.
 Expected Outcome:
 
 The Hub allows definition of organization-wide policies – e.g., select from templates like SOC2 or define custom rules. This matches the Centralized Policy Management feature
@@ -876,8 +875,7 @@ The aggregated report compiles data across the fleet, useful for auditors. It sh
 The audit trail feature logs events like “Device X enabled firewall at 10:30, moving into compliance” or “Policy updated by Admin Y on date Z” – giving traceability
 .
 
-Historical posture of a given device can be viewed (to verify, for example, that code was committed from a compliant device last week – Historical Verification
-).
+Historical posture of a given device can be viewed.
 
 Ensure these logs include CI pipelines as well.
 
@@ -889,7 +887,7 @@ Steps:
 
 In the Hub or Integrations section, configure an integration with an Identity Provider (e.g. Azure AD Entra ID Conditional Access or Google Context-Aware Access) or directly with a resource like GitHub/GitLab.
 
-Set a rule such that only devices in Compliant state in EDAMAME can access a particular application (like a Git repository or a VPN resource).
+Set a policy such that only devices in Compliant state in EDAMAME can access a particular application (like a Git repository or a VPN resource).
 
 From a test device, attempt access to that application both when the device is compliant and when it’s non-compliant (simulate by toggling a security setting off to break compliance).
 Expected Outcome:
@@ -963,9 +961,7 @@ Expected Outcome:
 
 The Hub should provide timely alerts for critical events. For example, if a device falls out of compliance, the admin might receive an email or see a dashboard alert. If a pipeline is blocked due to a security issue, perhaps both the developer and admin are notified.
 
-The content of notifications should be actionable (“Device X has disabled antivirus, please remediate or revoke access”) and not overly noisy for minor issues.
-
-If multiple integrations exist, verify where the alert shows up (e.g., integrated SIEM or chatops channel if set). EDAMAME may allow webhook or API access to feed alerts into other systems – if so, test that those hooks send the expected data.
+The content of notifications should be actionable and not overly noisy for minor issues.
 
 Ensure that acknowledging or resolving an alert in the Hub is possible (mark as resolved once handled), to keep the admin workflow clear.
 
@@ -1018,9 +1014,9 @@ If the system employs any caching, ensure that compliance revocation isn’t del
 
 Steps:
 
-Create multiple user roles in the EDAMAME Hub (if supported): e.g. an org admin, a team manager, a read-only auditor.
+Create multiple user roles in the EDAMAME Hub (if supported): e.g. an org admin, a viewer.
 
-Verify each role’s access: for instance, an auditor might view reports but not change policies; a team manager sees only their team’s devices.
+Verify each role’s access: for instance, an viewer might view devices but not change policies
 Expected Outcome:
 
 The Hub should enforce role-based access control (RBAC) so that sensitive actions (like changing policies or removing devices) are restricted to authorized admins.
@@ -1046,11 +1042,7 @@ All communications between the EDAMAME agents/CLI and the Hub are encrypted (HTT
 
 The Hub likely stores device posture data in a cloud database. Verify that sensitive fields (if any) are not present in the client side; the browser should not receive anything beyond needed info for display.
 
-Check if the Hub UI provides options to delete device data or if devices can be offboarded (important for GDPR or when a contractor leaves). The admin should be able to remove a device and its data if needed.
-
-Also, if available, test two-factor authentication for Hub admin login (security of the admin account). EDAMAME Hub should integrate with SSO or at least offer 2FA to protect the portal.
-
-Finally, confirm that EDAMAME Hub’s own security posture is maintained (this may be out-of-scope to test ourselves, but any visible indicators like certificates, CSP in the web app, etc., should be noted).
+Check if the Hub UI provides options to delete device data or if devices can be offboarded. The admin should be able to remove a device and its data if needed.
 
 #### <a id="tc-3.3.3"></a> Test Case 3.3.3: No Remote Command Execution
 
@@ -1063,8 +1055,7 @@ As an admin, search the Hub for any feature that allows sending a command or con
 If any such feature exists, attempt to use it on a test device. If not, note that.
 Expected Outcome:
 
-EDAMAME’s philosophy is “reporting-only” with zero remote control
-, so the Hub should not offer any remote execution capabilities on endpoints.
+EDAMAME’s philosophy is “reporting-only” with zero remote control, so the Hub should not offer any remote execution capabilities on endpoints.
 
 In our test, we should find that the Hub allows viewing and policy setting, but not actions like “lock device” or “run script on device.” There might be an option to request the device to rescan or sync, which is benign.
 
@@ -1100,16 +1091,16 @@ If multiple integrations are set, ensure isolation (a compromise in one integrat
 
 Steps:
 
-As a security admin user, navigate through the EDAMAME Hub’s main sections: Overview, Devices, Policies, Integrations, Reports, etc.
+As a security admin user, navigate through the EDAMAME Hub’s main sections: Overview, Devices, Policies, Compliance, etc.
 
 Assess whether the layout and information presented meet the needs of quickly understanding security posture.
 Expected Outcome:
 
-The Overview page (if present) should give a succinct summary (e.g., “X% devices compliant, Y issues open, Z recent alerts”). This helps an admin grasp the situation at a glance.
+The Overview page should give a succinct summary (e.g., “X% devices compliant, Average score ...”). This helps an admin grasp the situation at a glance.
 
 The UI should be uncluttered and use visual cues (green/yellow/red status) for device compliance, reflecting EDAMAME’s goal to empower without overwhelming.
 
-Navigating to detailed views is straightforward (e.g., clicking a device name opens its profile). There should be filtering options (by team, by compliance state) to find information quickly in larger environments.
+Navigating to detailed views is straightforward (e.g., clicking a device name opens its profile). There should be filtering optionsto find information quickly in larger environments.
 
 The wording in the admin UI is clear – e.g., it might avoid overly technical language so that even a less technical manager could understand (“Disk Encryption Off on Alice’s Laptop” is clear, vs. “FileVault status = false”).
 
@@ -1130,9 +1121,7 @@ It should be easy to adjust policies via the Hub. If they allow using a query or
 
 Mistakes in policy configuration should be minimized by the design (e.g., if you require “OS = Windows” in a policy mistakenly, it warns if applied to all devices including Macs).
 
-Changing a policy should prompt confirmation if it’s going to mark many devices non-compliant, possibly with a preview of impact. This helps admins avoid misconfiguration that could lock everyone out inadvertently.
-
-The ability to “rollback” or edit policies is important (similar to how EDAMAME app offers rollback for system changes
+The ability to edit policies is important (similar to how EDAMAME app offers rollback for system changes
 ). If we save a bad policy, we should be able to disable or delete it easily.
 
 #### <a id="tc-3.4.3"></a> Test Case 3.4.3: Support and Guidance for Admins
