@@ -135,7 +135,7 @@ The application UI appears and shows initial security posture or dashboard.
 
 Steps:
 
-Within the EDAMAME app, initiate a full security audit/scan of the system.
+Within the EDAMAME app, the system automatically performs a full security audit every five minutes.
 
 Allow the app to check OS settings, configurations, and compare against known standards (e.g. CIS Benchmarks).
 
@@ -326,9 +326,9 @@ Any scheduled tasks (like a daily compliance check or update) should be quick an
 
 Steps:
 
-Intentionally introduce known security weaknesses on a test machine (e.g., install an outdated browser with known vulnerabilities, disable antivirus, or leave SSH service running with default config).
+Introduce controlled security vulnerabilities on a test machine, such as installing an outdated Chrome browser (currently the only supported browser), disabling antivirus software, or leaving the SSH service configured with default settings.
 
-Run EDAMAME Security’s audit.
+
 Expected Outcome:
 
 The app should flag known vulnerabilities or misconfigurations. For instance, it might warn about an outdated software version or a critical vulnerability in the OS environment
