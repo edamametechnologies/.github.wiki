@@ -135,7 +135,7 @@ The application UI appears and shows initial security posture or dashboard.
 
 Steps:
 
-Within the EDAMAME app, initiate a full security audit/scan of the system.
+Within the EDAMAME app, a full security audit is executed automatically at five-minute intervals.
 
 Allow the app to check OS settings, configurations, and compare against known standards (e.g. CIS Benchmarks).
 
@@ -170,7 +170,7 @@ For example, clicking “Push to execute” on “Local firewall off” should e
 
 The app provides feedback (notification or updated status) that the issue was resolved.
 
-Re-running the security audit reflects the change (the fixed issue no longer appears, and the security score improves accordingly).
+When the security audit runs again, it reflects the change—the issue no longer appears, and the security score improves accordingly.
 
 If an issue cannot be auto-fixed (requires manual steps), the assistant should explain the risk and guide the user through steps
 , maintaining a user-friendly approach.
