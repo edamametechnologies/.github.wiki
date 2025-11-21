@@ -713,13 +713,11 @@ Follow EDAMAME’s official guide or README for adding the CLI to GitLab (and po
 Note any difficulties in understanding or implementing the instructions.
 Expected Outcome:
 
-The documentation (e.g. the README in edamame_posture_cli repo or the website’s CI/CD section) provides clear instructions. For GitLab, perhaps a snippet or a reference to the GitLab Action is given
-.
+The documentation (e.g. the README in edamame_posture_cli repo or the website’s CI/CD section) provides clear instructions. For GitLab, perhaps a snippet or a reference to the GitLab Action is given.
 
 Our integration steps should match the guide, and any parameters (like edamame_minimum_score, network_scan: true) are explained in the docs.
 
-If we had to guess or troubleshoot, that indicates documentation could be improved. Ideally, no trial-and-error is needed beyond copying recommended configs – fulfilling “security shouldn’t be harder than lints” mantra
-.
+If we had to guess or troubleshoot, that indicates documentation could be improved. Ideally, no trial-and-error is needed beyond copying recommended configs – fulfilling “security shouldn’t be harder than lints” mantra.
 
 The CLI outputs should be developer-friendly. If a posture check fails, the message should clearly state why, not just “exit code 1”. For instance, “Security posture failed: Unencrypted disk” should be visible to help devs quickly address the issue.
 
